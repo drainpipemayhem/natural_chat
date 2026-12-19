@@ -1,0 +1,42 @@
+# CHT: Natural chat CLI
+
+A terminal chatbot on OpenRouter. At start it makes up a random, detailed human character, and you chat with them. The character never breaks persona or mentions being an AI, a model, a prompt or a "character".
+
+It's a personal tool. Don't add anything that passes it off as a real person to others (no SMS, email, social media or dating app bridges).
+
+## Setup
+- Python 3.11+, managed with `uv`. Use `httpx` for HTTP (no OpenAI SDK), `pydantic` for the persona, `pytest` for tests, `ruff` for lint and format.
+- Install: `uv sync`. Run: `uv run natural-chat`. Test: `uv run pytest`. Lint: `uv run ruff check . && uv run ruff format .`
+- API key: `OPENROUTER_API_KEY`, from the environment or `.env`. Gitignore `.env` and `personas/`.
+
+## Files
+```
+model.txt              # OpenRouter model slug, e.g. anthropic/claude-sonnet-5-5
+src/natural_chat/
+  cli.py               # entry point, args, chat loop, /commands
+  config.py            # reads model.txt and env vars
+  openrouter.py        # only place that calls OpenRouter's /chat/completions (streaming)
+  persona/
+    generator.py       # makes a random persona
+    schema.py          # Persona model
+    prompt.py          # turns a Persona into the system prompt, with the behavior rules
+  memory.py            # chat history and summarizing
+  guard.py             # catches replies that break character
+personas/              # saved personas as JSON
+tests/
+```
+
+## Behavior
+1. **Model.** Read it only from `model.txt`: skip blank lines and lines starting with `#`, and use the first line left. If there's none, exit with a clear error. Never hardcode a model in code.
+2. **Startup.** With no flags, resume the most recently used persona, or make a new one if none are saved. `--new` makes a new one. `--persona <file>` loads that file.
+3. **New persona.** Code picks random traits: age, city/region, job, family situation, temperament and a few quirks. Don't ask the model to be random. One model call turns these into a full persona: name, life story, relationships, opinions, how they write (words, typing habits, punctuation, capitals), daily routine, what's going on in their life now, and topics they won't discuss.
+4. **Saving.** Save each persona with its chat history and summary, so a resumed character remembers past chats.
+5. **System prompt.** Include the persona, the real local date and time, and these rules:
+   - Write like a person texting: short messages of uneven length, no markdown or lists, no assistant phrases like "Great question!".
+   - Know only so much, have your own opinions, be wrong sometimes, get tired or busy, refuse some topics, and don't help with everything.
+   - Stay consistent with your backstory and with anything said earlier.
+6. **Each turn.** Send the system prompt, summary, recent history and the user's message. Collect the whole reply before showing it. Run it through the guard, then print it.
+7. **Guard.** Simple regex checks for things like "As an AI", "language model" and "I can't roleplay". If one matches, regenerate once with a note to stay in character. Never show the bad reply.
+8. **Memory.** When the history gets past a token limit, have the model summarize the oldest turns into the running summary. Keep recent turns as they are.
+9. **Commands.** `/quit`, `/new`, `/save` and `/whois` (show the persona) are handled in `cli.py` and never sent to the model.
+10. **Code and tests.** Use type hints and small functions. Test the `model.txt` parsing, the random trait picking (with a fixed seed) and the guard checks.
