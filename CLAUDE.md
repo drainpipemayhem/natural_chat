@@ -8,6 +8,7 @@
 - Prefer the simplest solution that meets the requirements. Avoid unnecessary abstractions, dependencies, frameworks, and architectural complexity.
 - Don't build for hypothetical future needs. Only add complexity when there is a clear, immediate benefit.
 - Ask before making significant architectural changes.
+- Never install software yourself. If something is missing, give me step-by-step instructions to install it.
 
 ## Commands
 - `/create`: new recipe
