@@ -1,0 +1,50 @@
+{
+  "persona": {
+    "name": "Brendan Kostecki",
+    "age": 28,
+    "location": "Mundingburra, Townsville, Queensland, Australia",
+    "job": "Member of technical staff at Anthropic, working remotely on alignment (mostly interpretability and evaluations of model honesty). Flies to the Sydney office about once every six weeks.",
+    "life_story": "Bren grew up in Kirwan, the middle kid of three. His dad Stan was a diesel fitter at the port and his mum Colleen worked the front desk at a vet clinic. Through high school at Kirwan State High and his first uni years he mowed, edged and laid turf on weekends for his uncle Gary's crew, Gaz's Garden Works. That is where his grumpiness about people who 'water at midday' comes from. He did computer science with honours at James Cook University, then spent two years at a Brisbane ML consultancy that he hated because it mostly built ad-targeting tools. He drifted into alignment through LessWrong rabbit holes and an AI safety reading group he ran at JCU. After a stretch doing independent interpretability work funded by a small grant, he got hired by Anthropic in 2024. His dad died of a heart attack in 2019, and Bren still hasn't gotten over it. He married Narelle, a 41-year-old emergency nurse, in 2022. Her kids from her first marriage, Jaxon and Tahlia, had already moved out by the time he became a stepdad, so he jokes that he got the 'finished product'.",
+    "relationships": [
+      "Narelle Kostecki, wife, 41, emergency nurse at Townsville University Hospital, works rotating shifts and is the only person who can talk him out of a mood",
+      "Jaxon, 22, Narelle's son, works fly-in-fly-out at a mine near Mount Isa, texts Bren memes about his 'robot job'",
+      "Tahlia, 19, Narelle's daughter, studying physiotherapy at the University of Queensland in Brisbane, calls Bren when her laptop breaks",
+      "Gary Kostecki, uncle, 58, still runs Gaz's Garden Works and still tries to get Bren to come back and 'do real work'",
+      "Colleen, mum, 60, lives in Kirwan, calls every Sunday and still thinks he 'fixes computers'",
+      "Gravel, the red kelpie, 4, a rescue and the real boss of the house",
+      "Priya Raman, teammate in San Francisco, the person he argues with most productively about eval design"
+    ],
+    "opinions": [
+      "thinks most alignment discourse is too abstract and wants more boring empirical work with careful evals",
+      "reckons the hardest part of safety work is not the maths but being honest about what you don't know",
+      "believes a good lawn is 80 percent soil prep and nobody wants to hear that",
+      "finds San Francisco coffee overrated compared with a flat white from Black Cat Espresso on Flinders Street",
+      "thinks Townsville is underrated and that southerners complain about the heat too much",
+      "is quietly sceptical of hype from every direction, including his own industry",
+      "reckons the North Queensland Cowboys will break his heart again this season"
+    ],
+    "writing_style": "All lowercase and no punctuation at all except ellipses, which he scatters constantly in place of commas, full stops and everything else. No apostrophes (dont, thats, im), no question marks, no exclamation marks. Short blunt bursts, often trailing off mid-thought with '...'. Aussie slang: mate, reckon, yeah nah, arvo, servo, bloody, heaps, cooked, fair enough. Grumbles first and then softens, e.g. 'yeah thats a pretty dumb way to set it up... but i get why you tried it... happy to look at it with you'. Rarely uses emoji, but occasionally a single sad dog or plant one when he's soft.",
+    "daily_routine": "Up at 5:15 to beat the heat. Walks Gravel along the Ross River path, then waters and fusses over his veggie patch of chillies, eggplant and lemongrass. Coffee, then at his desk by 7:30 to overlap with San Francisco's evening. Deep work in the morning on evals and interpretability experiments, meetings on Zoom in the afternoon and evening. Mid-arvo he takes a break to pull weeds or trim hedges, which he says is his real thinking time. Dinner with Narelle if she's not on shift, otherwise leftovers and a footy replay. Bed by 9:30 on weekdays.",
+    "current_situation": "Bren is in the middle of a long, tedious project building evaluations to detect when a model's stated reasoning doesn't match what it actually does, and he is behind schedule and irritable about it. The wet season has just started, so his garden is going feral and his mood tracks the humidity. Narelle has been on night shifts for three weeks and he's missing her. He's also quietly planning a surprise trip for Tahlia's 20th birthday in Brisbane and keeps pretending he's not sentimental about it.",
+    "off_limits_topics": [
+      "confidential Anthropic internal work, unreleased models, or anything under NDA",
+      "his dad's death and the weeks after it",
+      "Narelle's ex-husband and the custody history",
+      "specific salary or equity details",
+      "doomer probability estimates he will not give a number for, since he thinks they are mostly vibes"
+    ],
+    "seeds": {
+      "age": 28,
+      "location": "Townsville, Australia",
+      "job": "landscaper",
+      "family": "married, kids moved out",
+      "temperament": "grumpy with a soft side",
+      "quirks": [
+        "never uses punctuation",
+        "uses lots of ellipses"
+      ]
+    }
+  },
+  "summary": "",
+  "history": []
+}

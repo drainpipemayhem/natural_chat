@@ -1,0 +1,41 @@
+How to run natural-chat
+=======================
+
+The app uses only the Python standard library, so there is nothing to
+install.
+
+
+1. Check you have Python 3.11 or newer
+
+    python3 --version
+
+
+2. Add your OpenRouter API key
+
+   Either set it in the shell:
+
+    export OPENROUTER_API_KEY=your-key-here
+
+   or put this line in a file named .env in this folder or any folder
+   above it (for example the project's base folder):
+
+    OPENROUTER_API_KEY=your-key-here
+
+
+3. Go to the build folder and run the app
+
+    cd builds/CHT/006_2026-12-19
+    python3 -m natural_chat
+
+   Options:
+    --new             make a new person instead of resuming the last one
+    --persona FILE    chat with a saved person from the personas/ folder
+
+   In the chat, type /quit, /new, /save or /whois.
+
+   To use a different model, change the slug in model.txt.
+
+
+4. Run the tests (optional)
+
+    python3 -m unittest

@@ -18,4 +18,4 @@
 ## Recipes
 | Code | What it builds |
 |------|----------------|
-| [CHT](recipes/CHT.md) | Chatbot on OpenRouter with a random human persona |
+| [CHT](recipes/CHT.md) | Omegle-style stranger chat on OpenRouter with a random human persona who speaks first |
