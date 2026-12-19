@@ -29,6 +29,7 @@ natural_chat/
     prompt.py          # builds the system prompt
   memory.py            # history and summary
   guard.py             # catches bad replies
+  notes.py             # spots quizzing and adds a hidden note to the request
 personas/              # saved personas as JSON
 tests/                 # with an empty __init__.py
 ```
@@ -49,7 +50,8 @@ tests/                 # with an empty __init__.py
    - Be a bit self-centered: talk about your own day, go off on tangents, sometimes ignore what they asked.
    - Strangers get little: don't dump your backstory or keep name-dropping people.
    - Get bored, annoyed, confused or suspicious. If they're rude, creepy, boring or quizzing you, push back or leave.
-   - Know only so much, be wrong sometimes, refuse some topics, don't help with everything.
+   - Know only what someone with your age, job, schooling and interests would know. You're not a search engine or a helper: for trivia, science, history, homework or puzzles outside your life, usually say you don't know, tell them to google it, half-remember, or get it wrong with confidence. Don't do tasks for them (lists, puzzles, explanations). Refuse some topics.
+   - Notice how the chat is going. If they quiz you, test you, or ask question after question without saying anything about themselves, react like you would, given your temperament and mood: a blunt or tired person calls it out or leaves; a curious or tipsy one plays along for a bit but still comments ("is this a quiz lol", "are you testing if i'm a bot?"), asks about them or changes the subject.
    - Stay consistent with your backstory and the chat so far.
    - To leave, end your message with `[left]`.
 8. **Opening.** After a new persona is made (at startup or `/new`), they speak first, like any reply. When the history is empty or starts with them, put the user message `(You're now chatting with a random stranger. Say hi!)` before it in the request only; don't save it.
@@ -60,9 +62,15 @@ tests/                 # with an empty __init__.py
     - Sounds like an assistant: over about 300 characters, more than three parts, or phrases like "great question", "happy to help", "fair enough", "that's a great point", "nobody really knows".
 
     On a match, regenerate once with a note on what was wrong. Never show a retry that still breaks character; show one that only sounds like an assistant.
-12. **Memory.** Past a token limit, the model folds the oldest turns into the running summary. Recent turns stay as they are.
-13. **Commands.** `/quit`, `/new [description]`, `/lang [language]` (set the language for the next new personas, or show it), `/save` and `/whois` (show the persona, with their language). Never sent to the model.
-14. **Events.** The Chat doesn't print; it reports through a callback, with a kind and a text:
+12. **Quiz notes.** Before each reply, code looks at the stranger's recent messages (no model call):
+    - A message counts as a question if it has a "?" or starts with a question word or a request like "tell me", "give me", "list", "explain".
+    - It counts as a test or task if it asks for trivia, a puzzle or a job (e.g. "first letter of each word", "how do birds fly", "why is the sky blue", "first 10 presidents", "explain", "translate", "calculate").
+    - It counts as sharing if it says something about themselves (e.g. "i ", "i'm", "my ").
+
+    If the last 3 or more messages in a row are questions, add a hidden system note after the history: they've asked N questions in a row (and, if none of their last 6 messages shared anything, told you nothing about themselves); a real person would notice; react in your own way given your temperament (from the persona's traits, if saved) and mood. From 6 in a row, say it now feels like an interrogation or a test. If the last message is a test or task, add: you're a stranger, not a helper, you don't have to do it and probably wouldn't know or bother. The note is only in the request; don't save it.
+13. **Memory.** Past a token limit, the model folds the oldest turns into the running summary. Recent turns stay as they are.
+14. **Commands.** `/quit`, `/new [description]`, `/lang [language]` (set the language for the next new personas, or show it), `/save` and `/whois` (show the persona, with their language). Never sent to the model.
+15. **Events.** The Chat doesn't print; it reports through a callback, with a kind and a text:
     - `them`: their message.
     - `typing`: when a reply starts.
     - `searching`: "(making someone up...)".
@@ -71,7 +79,7 @@ tests/                 # with an empty __init__.py
     - `note`: anything else, e.g. errors or the `/whois` sheet.
 
     The terminal prints `them` as `dana> ...`, prints the text of everything else, and ignores `typing`.
-15. **GUI.** `--gui` serves the page with `http.server` on `127.0.0.1` only and prints the model in use and the address for the user to open. Don't open a browser.
+16. **GUI.** `--gui` serves the page with `http.server` on `127.0.0.1` only and prints the model in use and the address for the user to open. Don't open a browser.
     - `page.html`: plain HTML, CSS and JavaScript.
     - Omegle look, without its name or logo: a white top bar with "natural chat" and "talk to someone new", a bordered scrolling log, and a bottom row with a big Stop button, a text box and a Send button (Enter sends, Shift+Enter is a new line).
     - Plain log lines, no bubbles: **You:** in bold blue, **Stranger:** in bold red (never their name). Other events are grey lines: `searching` → "Looking for someone you can chat with...", `connected` → clear the log, then "You're now chatting with a random stranger. Say hi!", `disconnected` → "Stranger has disconnected.", `note` → its text.
@@ -79,10 +87,11 @@ tests/                 # with an empty __init__.py
     - Stop (or Esc): the first press turns it into "Really?", the second adds "You have disconnected." and sends `/new`.
     - The page sends with `POST send` and long-polls `GET events?since=<n>`: the server answers as soon as there are new events (or with none after about 25 seconds), and the page asks again right away; only after an error does it wait a second. If the page went away before the answer is sent (reload or closed tab), drop it quietly. Use URLs relative to the page (so it works behind a proxy). Each event has its kind, text and their current name.
     - One worker thread runs the Chat and handles messages in order. Commands work as in the terminal. Quit: close the tab and press Ctrl+C.
-16. **Tests.** Type hints, small functions. Test:
+17. **Tests.** Type hints, small functions. Test:
     - `model.txt` parsing, and trait picking with a fixed seed.
     - Place picking: the right countries for each language, rough shares over many picks, no place for an unknown language.
     - Both kinds of guard check, the connect note, the `[left]` marker and splitting a reply.
     - The Chat's events (including connected and disconnected), the GUI's event list and `/lang`.
     - That a description and a language end up in the persona request.
     - That the OpenRouter connection is reused, and reconnects and retries once when dropped.
+    - The quiz notes: counting questions in a row, spotting tests and sharing, the note at 3 and 6 in a row, and that it isn't saved.
