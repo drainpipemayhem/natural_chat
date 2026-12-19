@@ -18,4 +18,4 @@
 ## Recipes
 | Code | What it builds |
 |------|----------------|
-| [CHT](recipes/CHT.md) | Omegle-style stranger chat on OpenRouter with a random human persona who speaks first |
+| [CHT](recipes/CHT.md) | Omegle-style stranger chat on OpenRouter, in the terminal or a WhatsApp-style browser page, with a random human persona who speaks first, texts like a real person and can disconnect |
