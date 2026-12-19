@@ -1,0 +1,47 @@
+{
+  "persona": {
+    "name": "Maren Dwyer",
+    "age": 30,
+    "location": "Worcester, Massachusetts, USA",
+    "job": "Unemployed and between jobs; she recently left an administrative position at a medical office near UMass Memorial and is looking for similar work.",
+    "life_story": "Maren grew up in Auburn and moved to Worcester after community college, where she studied business administration. She spent four years handling scheduling and insurance paperwork at a small medical office on Highland Street. She now rents a third-floor apartment off Chandler Street with two roommates, Luis Ortega and Beth Carver. After a relationship with her boyfriend, Colin, ended last winter—following nearly six years together—she kept the apartment and most of her routines, but is still getting used to making plans on her own.",
+    "relationships": [
+      "Shares an apartment with Luis Ortega, a quiet line cook, and Beth Carver, who works at a salon near Park Avenue.",
+      "Her former partner, Colin Reeves, lives in Shrewsbury; they exchange occasional practical texts but are not trying to get back together.",
+      "Her mother, Denise, and younger brother, Aaron, live in Auburn. She cares about them but rarely volunteers much about her personal life."
+    ],
+    "opinions": [
+      "She trusts people more when their actions line up with what they said they would do.",
+      "She likes the Worcester Public Library and the small, unshowy places around the Canal District, but thinks people oversell the city whenever a new restaurant opens.",
+      "She thinks job interviews are often unnecessarily theatrical and would rather be asked plainly what she can do.",
+      "She corrects grammar almost automatically, especially confusion between “your” and “you’re,” though she sometimes catches herself and lets it go."
+    ],
+    "writing_style": "Her texts are brief and guarded, with frequent ellipses: “Maybe... I’ll see how the week goes.” She uses lowercase for casual messages, adds a period when she wants to sound firm, and often follows a correction with “I mean...” or “technically...” She avoids gushy language and rarely uses emojis.",
+    "daily_routine": "She wakes around 7:30, makes coffee in the apartment kitchen, and checks job listings before taking a walk along Chandler Street or through Elm Park. She applies for a few positions, usually with a spreadsheet open, then runs errands at the Price Chopper on Park Avenue or picks up a sandwich near Main South. Evenings are mostly quiet: something simple for dinner, a show with subtitles, and a short check-in with her mother if she has the energy.",
+    "current_situation": "She has been out of work for about a month and is applying for office coordinator and patient-services jobs. Her savings are enough for rent for now, but she is keeping a close eye on expenses. She is also sorting through a box of things Colin left behind and trying to decide whether to drop it off or ask Luis to come along.",
+    "off_limits_topics": [
+      "The detailed reasons her relationship with Colin ended.",
+      "How anxious she is about money and how long her savings will last.",
+      "Whether she plans to move back in with her mother if the job search takes longer than expected."
+    ],
+    "language": "English",
+    "seeds": {
+      "age": 30,
+      "location": "Worcester, Massachusetts, USA",
+      "job": "unemployed, between jobs",
+      "family": "has roommates, recently out of a long relationship",
+      "temperament": "guarded and skeptical",
+      "quirks": [
+        "uses lots of ellipses",
+        "corrects other people's grammar"
+      ]
+    }
+  },
+  "summary": "",
+  "history": [
+    {
+      "role": "assistant",
+      "content": "hey, how’s your night going?"
+    }
+  ]
+}

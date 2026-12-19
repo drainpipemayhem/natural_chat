@@ -7,13 +7,14 @@ Personal use only: no SMS, email, social media or dating app bridges.
 ## Setup
 - Python 3.11+, standard library only, nothing to install. `urllib.request` for HTTP, dataclasses for the persona, `unittest` for tests.
 - Run from the build folder: `python3 -m natural_chat` (terminal) or `python3 -m natural_chat --gui` (browser). Test: `python3 -m unittest`.
-- `instructions.txt`, in plain language: check the Python version, add the API key, run the app and the tests.
+- `instructions.txt`, in plain language: check the Python version, add the API key, run the app and the tests, and share the browser chat with `./tunnel.sh`.
 - `OPENROUTER_API_KEY` comes from the environment, or else from the first `.env` in the current folder or a folder above it. Gitignore `.env` and `personas/`.
 
 ## Files
 ```
 instructions.txt
 model.txt              # OpenRouter model slug, e.g. anthropic/claude-sonnet-5-5
+tunnel.sh              # executable: `cloudflared tunnel --protocol http2 --url http://localhost:<GUI port>` (HTTP/2 over TCP, since UDP/QUIC is often blocked), a public trycloudflare link to the browser chat
 natural_chat/
   __main__.py          # runs cli.main()
   cli.py               # args, terminal chat loop
