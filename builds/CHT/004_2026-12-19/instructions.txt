@@ -1,0 +1,67 @@
+How to run natural-chat in a Python virtual environment
+=======================================================
+
+You need Python 3.11 or newer. Check with:
+
+    python3 --version
+
+The app uses only the Python standard library, so there is nothing to
+install. The virtual environment just keeps things tidy and separate
+from the rest of your system.
+
+
+1. Go to the build folder
+
+    cd builds/CHT/004_2026-12-19
+
+
+2. Make the virtual environment (only the first time)
+
+    python3 -m venv --without-pip .venv
+
+   "--without-pip" is used because nothing needs installing, and it
+   avoids an error on systems that lack the "ensurepip" module.
+
+
+3. Turn it on
+
+    source .venv/bin/activate
+
+   Your prompt now starts with "(.venv)".
+
+
+4. Add your OpenRouter API key
+
+   Either set it in the shell:
+
+    export OPENROUTER_API_KEY=your-key-here
+
+   or put this line in a file named .env in this folder or any folder
+   above it (for example the project's base folder):
+
+    OPENROUTER_API_KEY=your-key-here
+
+
+5. Run the app
+
+    python -m natural_chat
+
+   Options:
+    --new             make a new person instead of resuming the last one
+    --persona FILE    chat with a saved person from the personas/ folder
+
+   In the chat, type /quit, /new, /save or /whois.
+
+   To use a different model, change the slug in model.txt.
+
+
+6. Run the tests (optional)
+
+    python -m unittest
+
+
+7. Turn the virtual environment off when you're done
+
+    deactivate
+
+   Next time, skip step 2 and start from step 3.

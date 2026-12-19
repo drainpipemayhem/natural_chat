@@ -1,0 +1,2 @@
+# OpenRouter model slug. Blank lines and lines starting with # are ignored; the first other line is used.
+anthropic/claude-sonnet-5-5

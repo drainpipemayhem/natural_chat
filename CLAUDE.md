@@ -5,6 +5,9 @@
 - Write .md files in plain language.
 - For each new request, write a recipe in `recipes/<CODE>.md` (code: 3 letters max) and add it to the table.
 - Don't write a recipe for changes to the tooling itself (commands, CLAUDE.md, settings).
+- Prefer the simplest solution that meets the requirements. Avoid unnecessary abstractions, dependencies, frameworks, and architectural complexity.
+- Don't build for hypothetical future needs. Only add complexity when there is a clear, immediate benefit.
+- Ask before making significant architectural changes.
 
 ## Commands
 - `/create`: new recipe

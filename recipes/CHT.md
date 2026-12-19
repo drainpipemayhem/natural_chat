@@ -5,25 +5,28 @@ A terminal chatbot on OpenRouter. At start it makes up a random, detailed human 
 It's a personal tool. Don't add anything that passes it off as a real person to others (no SMS, email, social media or dating app bridges).
 
 ## Setup
-- Python 3.11+, managed with `uv`. Use `httpx` for HTTP (no OpenAI SDK), `pydantic` for the persona, `pytest` for tests, `ruff` for lint and format.
-- Install: `uv sync`. Run: `uv run natural-chat`. Test: `uv run pytest`. Lint: `uv run ruff check . && uv run ruff format .`
+- Python 3.11+, standard library only. Nothing to install: no `uv`, no `pyproject.toml`, no third-party packages. Use `urllib.request` for HTTP (no OpenAI SDK), dataclasses for the persona and `unittest` for tests.
+- Run from the build folder: `python3 -m natural_chat`. Test: `python3 -m unittest`.
+- Write `instructions.txt` in plain language: check the Python version, add the API key, run the app and the tests. No virtual environment, since there is nothing to install.
 - API key: `OPENROUTER_API_KEY`, from the environment, or else from the first `.env` found in the current folder or a folder above it. That way a build inside `builds/` uses the `.env` in the base folder. Gitignore `.env` and `personas/`.
 
 ## Files
 ```
+instructions.txt       # how to run it
 model.txt              # OpenRouter model slug, e.g. anthropic/claude-sonnet-5-5
-src/natural_chat/
+natural_chat/
+  __main__.py          # lets `python3 -m natural_chat` run cli.main()
   cli.py               # entry point, args, chat loop, /commands
   config.py            # reads model.txt and env vars
   openrouter.py        # only place that calls OpenRouter's /chat/completions (streaming)
   persona/
     generator.py       # makes a random persona
-    schema.py          # Persona model
+    schema.py          # Persona and Seeds dataclasses; checks the model's JSON has the right fields
     prompt.py          # turns a Persona into the system prompt, with the behavior rules
   memory.py            # chat history and summarizing
   guard.py             # catches replies that break character
 personas/              # saved personas as JSON
-tests/
+tests/                 # unittest, with an empty __init__.py so discovery finds them
 ```
 
 ## Behavior
