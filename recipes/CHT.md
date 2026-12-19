@@ -7,7 +7,7 @@ It's a personal tool. Don't add anything that passes it off as a real person to 
 ## Setup
 - Python 3.11+, managed with `uv`. Use `httpx` for HTTP (no OpenAI SDK), `pydantic` for the persona, `pytest` for tests, `ruff` for lint and format.
 - Install: `uv sync`. Run: `uv run natural-chat`. Test: `uv run pytest`. Lint: `uv run ruff check . && uv run ruff format .`
-- API key: `OPENROUTER_API_KEY`, from the environment or `.env`. Gitignore `.env` and `personas/`.
+- API key: `OPENROUTER_API_KEY`, from the environment, or else from the first `.env` found in the current folder or a folder above it. That way a build inside `builds/` uses the `.env` in the base folder. Gitignore `.env` and `personas/`.
 
 ## Files
 ```
