@@ -24,6 +24,7 @@ natural_chat/
   openrouter.py        # the only code that calls OpenRouter's /chat/completions (streaming)
   persona/
     generator.py       # makes a random persona
+    places.py          # places for each language, weighted by where its speakers live
     schema.py          # Persona and Seeds dataclasses; checks the model's JSON fields
     prompt.py          # builds the system prompt
   memory.py            # history and summary
@@ -35,7 +36,7 @@ tests/                 # with an empty __init__.py
 ## Behavior
 1. **Model.** Only from `model.txt`: the first line that isn't blank or a `#` comment. None: exit with a clear error.
 2. **Startup.** No flags: resume the most recently used persona, or make a new one if none are saved. `--new ["<description>"]` makes a new one. `--persona <file>` loads that file. `--lang <language>` sets the language for new personas in this run (default English). `--gui` works with any of these.
-3. **New persona.** Code (not the model) picks random traits: age, place, job, family, temperament and a few quirks. The user can add a description (e.g. "a grumpy retired sailor from Maine"); where it clashes with a trait, the description wins. Tell the model the language too: the persona is a native speaker who chats in it, living somewhere it's spoken (this overrides the picked place). One model call turns these into: name, life story, relationships, opinions, writing style (words, typing habits, punctuation, capitals), daily routine, what's going on now, and topics they won't discuss. Save the language with the persona; files without one are English.
+3. **New persona.** Code (not the model) picks random traits: age, place, job, family, temperament and a few quirks. The user can add a description (e.g. "a grumpy retired sailor from Maine"); where it clashes with a trait, the description wins. The place depends on the language: `places.py` lists, for about 15 common languages, the countries where they're spoken, each weighted roughly by its share of speakers, with several towns and cities of different sizes per country (e.g. English: mostly the US, then the UK, Canada, Australia, Ireland, New Zealand, South Africa). Pick a country by weight, then a town from it at random. Match the language case-insensitively, with a few aliases (e.g. Mandarin → Chinese). Tell the model the language unless it's English: the persona is a native speaker who chats in it. For a language not in the list, leave the place empty and have the model pick somewhere it's spoken. One model call turns these into: name, life story, relationships, opinions, writing style (words, typing habits, punctuation, capitals), daily routine, what's going on now, and topics they won't discuss. Save the language with the persona; files without one are English.
 4. **Saving.** Save each persona with its history and summary, so a resumed one remembers past chats.
 5. **Mood.** Each time a chat starts or resumes, code picks a random mood from a list (e.g. bored watching TV, a couple of drinks in, procrastinating, lonely, great mood, tired, on a break). Not saved.
 6. **System prompt.** The persona, the local date and time, the mood, and these rules:
@@ -66,4 +67,4 @@ tests/                 # with an empty __init__.py
     - While they're typing: a white bubble with an animated "..." and "typing..." under the name, until their message or a note arrives.
     - The page sends with `POST send` and polls `GET events?since=<n>` twice a second, using URLs relative to the page so it also works behind a proxy. Each event has its kind, text and their current name.
     - One worker thread runs the Chat and handles messages in order. Commands work as in the terminal. Quit: close the tab and press Ctrl+C.
-15. **Tests.** Type hints, small functions. Test: `model.txt` parsing, trait picking with a fixed seed, both kinds of guard check, the connect note, the `[left]` marker, splitting a reply, the Chat's events, the GUI's event list, `/lang`, and that a description and a language end up in the persona request.
+15. **Tests.** Type hints, small functions. Test: `model.txt` parsing, trait picking with a fixed seed, place picking (right country for each language, rough shares over many picks, an unknown language gives no place), both kinds of guard check, the connect note, the `[left]` marker, splitting a reply, the Chat's events, the GUI's event list, `/lang`, and that a description and a language end up in the persona request.
