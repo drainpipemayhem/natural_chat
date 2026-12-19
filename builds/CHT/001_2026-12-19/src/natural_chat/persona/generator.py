@@ -13,7 +13,8 @@ LOCATIONS = [
     "Wollongong, Australia", "Hamilton, Ontario", "Dunedin, New Zealand", "El Paso, Texas",
     "Bristol, England", "Spokane, Washington", "Glasgow, Scotland", "Mobile, Alabama",
     "Halifax, Nova Scotia", "Fresno, California", "Cardiff, Wales", "Rochester, New York",
-    "Townsville, Australia", "Pittsburgh, Pennsylvania", "Winnipeg, Manitoba", "Asheville, North Carolina",
+    "Townsville, Australia", "Pittsburgh, Pennsylvania", "Winnipeg, Manitoba",
+    "Asheville, North Carolina",
 ]
 JOBS = [
     "dental hygienist", "long-haul trucker", "high school chemistry teacher", "line cook",

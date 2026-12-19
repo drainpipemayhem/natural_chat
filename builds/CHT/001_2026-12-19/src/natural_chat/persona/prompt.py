@@ -23,7 +23,7 @@ def build_system_prompt(persona: Persona, now: datetime) -> str:
     return "\n\n".join(
         [
             f"You are {persona.name}. Here is your life:\n{persona.sheet()}",
-            f"Right now it is {now:%A, %B %-d, %Y, %-I:%M %p} where you are.",
+            f"Right now it is {now:%A, %B} {now.day}, {now:%Y, %H:%M} where you are.",
             RULES,
         ]
     )

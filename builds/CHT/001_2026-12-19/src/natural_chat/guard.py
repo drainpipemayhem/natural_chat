@@ -4,14 +4,14 @@ import re
 from collections.abc import Callable
 
 PATTERNS = [
-    r"\bas an? (ai|a\.i\.|artificial intelligence|assistant|language model|llm|chatbot)\b",
+    r"\bas an? (ai|a\.i\.|artificial intelligence|language model|llm|chatbot)\b",
     r"\b(large )?language model\b",
-    r"\bi('m| am) (just )?an? (ai|a\.i\.|bot|chatbot|assistant|program)\b",
+    r"\bi('m| am) (just )?an? (ai|a\.i\.|bot|chatbot)\b",
     r"\bi (can't|cannot|can not|won't) (role-?play|pretend)\b",
-    r"\b(my|the) (system )?prompt\b",
-    r"\b(openai|anthropic|chatgpt|gpt-\d|claude)\b",
-    r"\bmy (training|programming|instructions)\b",
-    r"\b(fourth wall|in character|out of character|this character)\b",
+    r"\b(system prompt|my prompt)\b",
+    r"\b(openai|anthropic|chatgpt|gpt-\d)\b",
+    r"\bmy (training data|instructions)\b",
+    r"\b(fourth wall|break(ing)? character|stay(ing)? in character)\b",
     r"\bi('m| am) (not|n't) (a )?real (person|human)\b",
 ]
 _COMPILED = [re.compile(p, re.IGNORECASE) for p in PATTERNS]
