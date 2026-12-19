@@ -1,0 +1,54 @@
+How to run natural-chat
+=======================
+
+The app uses only the Python standard library, so there is nothing to
+install.
+
+
+1. Check you have Python 3.11 or newer
+
+    python3 --version
+
+
+2. Add your OpenRouter API key
+
+   Either set it in the shell:
+
+    export OPENROUTER_API_KEY=your-key-here
+
+   or put this line in a file named .env in this folder or any folder
+   above it (for example the project's base folder):
+
+    OPENROUTER_API_KEY=your-key-here
+
+
+3. Go to the build folder and run the app
+
+    cd builds/CHT/014_2026-12-20
+    python3 -m natural_chat
+
+   Options:
+    --new             make a new person instead of resuming the last one
+    --new "TEXT"      make a new person who fits TEXT,
+                      e.g. --new "a grumpy retired sailor from Maine"
+    --persona FILE    chat with a saved person from the personas/ folder
+    --lang LANGUAGE   new people speak this language, e.g. --lang Spanish
+                      (default English). Where they live is picked from
+                      natural_chat/persona/places.py, by where speakers of
+                      the language live. Languages not listed there work
+                      too; the model picks the place.
+    --gui             chat in an Omegle-style page in your browser.
+                      It prints the address; open http://127.0.0.1:8765/
+                      yourself. Works with the options above.
+
+   In the chat, type /quit, /new, /lang, /save or /whois.
+   /lang Italian makes the next new people speak Italian.
+   In the browser, quit by closing the tab and pressing Ctrl+C in the terminal.
+   /new can take a description too: /new a nervous first-year nursing student
+
+   To use a different model, change the slug in model.txt.
+
+
+4. Run the tests (optional)
+
+    python3 -m unittest

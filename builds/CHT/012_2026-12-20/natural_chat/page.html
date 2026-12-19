@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>natural chat</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: Arial, Helvetica, sans-serif; font-size: 15px; color: #000;
+    background: #f7f7f7; display: flex; flex-direction: column;
+  }
+  header {
+    background: #fff; border-bottom: 1px solid #ccc; padding: 8px 16px;
+    display: flex; align-items: baseline; gap: 14px;
+  }
+  .logo { font-size: 28px; font-weight: bold; color: #f68b1f; letter-spacing: -1px; }
+  .tagline { font-size: 18px; font-weight: bold; color: #555; }
+  main { flex: 1; display: flex; flex-direction: column; padding: 10px; gap: 10px; min-height: 0; }
+  #log {
+    flex: 1; overflow-y: auto; background: #fff; border: 1px solid #ccc;
+    border-radius: 6px; padding: 10px 12px; line-height: 1.45;
+  }
+  #log p { margin: 0 0 6px; white-space: pre-wrap; word-wrap: break-word; }
+  .you b { color: #00f; }
+  .stranger b { color: #f00; }
+  .status { color: #777; font-weight: bold; font-size: 14px; }
+  .note { color: #777; font-size: 14px; }
+  .bar { display: flex; gap: 10px; height: 72px; }
+  .bar button {
+    width: 100px; border: 1px solid #ccc; border-radius: 6px; background: #fff;
+    font-size: 17px; font-weight: bold; cursor: pointer;
+  }
+  .bar button:hover { background: #eee; }
+  #stop { color: #333; }
+  #stop.really { color: #f00; }
+  textarea {
+    flex: 1; resize: none; border: 1px solid #ccc; border-radius: 6px; padding: 8px 10px;
+    font: inherit; outline: none;
+  }
+  textarea:focus { border-color: #999; }
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">natural chat</span>
+  <span class="tagline">talk to someone new</span>
+</header>
+<main>
+  <div id="log"></div>
+  <div class="bar">
+    <button id="stop" title="Esc">Stop<br><small>Esc</small></button>
+    <textarea id="text" autofocus></textarea>
+    <button id="send">Send<br><small>Enter</small></button>
+  </div>
+</main>
+<script>
+  const log = document.getElementById("log");
+  const stop = document.getElementById("stop");
+  const input = document.getElementById("text");
+  let next = 0;
+  let typingLine = null;
+  let really = false;
+
+  function line(className, label, text) {
+    const p = document.createElement("p");
+    p.className = className;
+    if (label) {
+      const b = document.createElement("b");
+      b.textContent = label + ":";
+      p.appendChild(b);
+      p.appendChild(document.createTextNode(" " + text));
+    } else {
+      p.textContent = text;
+    }
+    log.appendChild(p);
+    if (typingLine) log.appendChild(typingLine);  // keep "is typing" at the bottom
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function setTyping(on) {
+    if (on && !typingLine) {
+      typingLine = document.createElement("p");
+      typingLine.className = "status";
+      typingLine.textContent = "Stranger is typing...";
+      log.appendChild(typingLine);
+      log.scrollTop = log.scrollHeight;
+    } else if (!on && typingLine) {
+      typingLine.remove();
+      typingLine = null;
+    }
+  }
+
+  function show(e) {
+    if (e.kind === "typing") return setTyping(true);
+    setTyping(false);
+    if (e.kind === "them") {
+      line("stranger", "Stranger", e.text);
+    } else if (e.kind === "searching") {
+      line("status", "", "Looking for someone you can chat with...");
+    } else if (e.kind === "connected") {
+      log.innerHTML = "";
+      line("status", "", "You're now chatting with a random stranger. Say hi!");
+    } else if (e.kind === "disconnected") {
+      line("status", "", "Stranger has disconnected.");
+    } else {
+      line("note", "", e.text);
+    }
+  }
+
+  async function poll() {
+    try {
+      const res = await fetch("events?since=" + next);
+      const data = await res.json();
+      data.events.forEach(show);
+      next = data.next;
+    } catch (err) {
+      // server not reachable right now; try again
+    }
+    setTimeout(poll, 500);
+  }
+
+  function post(text) {
+    return fetch("send", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text }),
+    });
+  }
+
+  function setReally(on) {
+    really = on;
+    stop.classList.toggle("really", on);
+    stop.innerHTML = (on ? "Really?" : "Stop") + "<br><small>Esc</small>";
+  }
+
+  function stopClicked() {
+    if (!really) return setReally(true);
+    setReally(false);
+    setTyping(false);
+    line("status", "", "You have disconnected.");
+    post("/new");
+    input.focus();
+  }
+
+  function send() {
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = "";
+    setReally(false);
+    if (!text.startsWith("/")) line("you", "You", text);
+    post(text);
+  }
+
+  stop.addEventListener("click", stopClicked);
+  document.getElementById("send").addEventListener("click", () => { send(); input.focus(); });
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { e.preventDefault(); stopClicked(); }
+  });
+
+  poll();
+</script>
+</body>
+</html>

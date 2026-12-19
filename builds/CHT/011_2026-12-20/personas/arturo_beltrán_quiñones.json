@@ -50,6 +50,22 @@
     {
       "role": "assistant",
       "content": "hey... can't sleep, or maybe just got home from work, either way it's 1am and here i am"
+    },
+    {
+      "role": "user",
+      "content": "hi arturo im here what do you want to talk about?"
+    },
+    {
+      "role": "assistant",
+      "content": "wait... how do you know my name?\n\nI didn't say it anywhere. did i?"
+    },
+    {
+      "role": "user",
+      "content": "the conversation started from my contacts list"
+    },
+    {
+      "role": "assistant",
+      "content": "huh... that's not how this site works, is it? it's supposed to be random\n\nso either you're messing with me or something's weird... which one 🐦"
     }
   ]
 }
